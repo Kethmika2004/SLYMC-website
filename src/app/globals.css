@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-crimson);
+  --font-serif: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-maroon: #6B1D2A;
+  --color-maroon-dark: #4A1320;
+  --color-maroon-light: #8B2D3E;
+  --color-gold: #D4A843;
+  --color-gold-light: #E8C96A;
+  --color-gold-dark: #B8912E;
+  --color-parchment: #F5F0E1;
+  --color-parchment-dark: #E8DFD0;
+  --color-ink: #2C1810;
+  --color-ink-light: #5C4033;
+  --color-sepia: #8B7355;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #0D0A07;
+  --foreground: #F5F0E1;
+  --card: #1A1510;
+  --card-foreground: #F5F0E1;
+  --popover: #1A1510;
+  --popover-foreground: #F5F0E1;
+  --primary: #6B1D2A;
+  --primary-foreground: #F5F0E1;
+  --secondary: #2C1810;
+  --secondary-foreground: #D4A843;
+  --muted: #2C1810;
+  --muted-foreground: #8B7355;
+  --accent: #D4A843;
+  --accent-foreground: #0D0A07;
+  --destructive: #8B2D3E;
+  --border: rgba(212, 168, 67, 0.2);
+  --input: rgba(212, 168, 67, 0.15);
+  --ring: #D4A843;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(212, 168, 67, 0.3);
+    color: #F5F0E1;
+  }
+}
+
+/* ============================================ */
+/*  INK & PARCHMENT THEME - CUSTOM ANIMATIONS   */
+/* ============================================ */
+
+/* Floating Equations */
+@keyframes float-equation {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.15;
+  }
+  25% {
+    transform: translateY(-20px) rotate(1deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.5deg);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translateY(-25px) rotate(0.5deg);
+    opacity: 0.18;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(-15px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+}
+
+/* Golden Glow Pulse */
+@keyframes gold-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(212, 168, 67, 0.3), 0 0 20px rgba(212, 168, 67, 0.1);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(212, 168, 67, 0.6), 0 0 40px rgba(212, 168, 67, 0.2), 0 0 60px rgba(212, 168, 67, 0.1);
+  }
+}
+
+/* Maroon Glow */
+@keyframes maroon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(107, 29, 42, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(107, 29, 42, 0.7), 0 0 60px rgba(107, 29, 42, 0.3);
+  }
+}
+
+/* Geometric Line Drawing */
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Golden Ratio Spiral Rotation */
+@keyframes spiral-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Quill Writing Animation */
+@keyframes quill-write {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In Scale */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Particle Float */
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(10px, -20px) scale(1.2);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-5px, -35px) scale(0.8);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(15px, -15px) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+/* Vignette Overlay */
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(13, 10, 7, 0.3) 0%,
+    rgba(13, 10, 7, 0.6) 50%,
+    rgba(13, 10, 7, 0.95) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Paper Texture */
+.paper-texture {
+  position: relative;
+  background-color: #F5F0E1;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(139, 115, 85, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 115, 85, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(139, 115, 85, 0.04) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(212, 168, 67, 0.05) 0%, transparent 20%, transparent 80%, rgba(212, 168, 67, 0.03) 100%);
+  pointer-events: none;
+}
+
+/* Ink Text Effect */
+.ink-text {
+  color: #2C1810;
+  text-shadow: 0 0 1px rgba(44, 24, 16, 0.3);
+}
+
+.ink-text-light {
+  color: #5C4033;
+  text-shadow: 0 0 1px rgba(92, 64, 51, 0.2);
+}
+
+/* Gold Shimmer Text */
+.gold-shimmer {
+  background: linear-gradient(90deg, #D4A843, #E8C96A, #D4A843, #B8912E, #D4A843);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Gold Glow Text */
+.gold-glow {
+  color: #D4A843;
+  text-shadow: 0 0 10px rgba(212, 168, 67, 0.5), 0 0 20px rgba(212, 168, 67, 0.3);
+  animation: gold-pulse 3s ease-in-out infinite;
+}
+
+/* Maroon Glow Border */
+.maroon-glow-border {
+  border: 1px solid rgba(107, 29, 42, 0.4);
+  animation: maroon-pulse 3s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ornamental Divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  width: fit-content;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, #D4A843, transparent);
+}
+
+/* Geometric Line Background */
+.geometric-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.geometric-lines line {
+  stroke: rgba(212, 168, 67, 0.06);
+  stroke-width: 0.5;
+}
+
+/* Golden Ratio Spiral */
+.golden-spiral {
+  animation: spiral-rotate 60s linear infinite;
+}
+
+/* Timeline Connector */
+@keyframes timeline-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.timeline-connector {
+  transform-origin: top;
+  animation: timeline-grow 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0A07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 29, 42, 0.6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 67, 0.6);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Font Classes */
+.font-display {
+  font-family: var(--font-playfair), 'Georgia', serif;
+}
+
+.font-body {
+  font-family: var(--font-crimson), 'Georgia', serif;
+}
+
+.font-equation {
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+}
+
+/* Hero specific */
+@keyframes hero-title-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes subtitle-typewriter {
+  from { max-width: 0; }
+  to { max-width: 100%; }
+}
+
+@keyframes status-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Card hover lift */
+@keyframes card-lift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Ink Drop Effect */
+@keyframes ink-drop {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Rotating ornament */
+@keyframes slow-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Breathing scale */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ============================================ */
+/*  CUSTOM MATH CURSOR (Quill Pen)               */
+/* ============================================ */
+
+*, *::before, *::after {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 24 32'%3E%3Cpath d='M12 0.5 C12 0.5 4.5 9 6.5 19 L9.5 23.5 L14.5 23.5 L17.5 19 C19.5 9 12 0.5 12 0.5Z' fill='%23D4A843' fill-opacity='0.92' stroke='%23B8912E' stroke-width='0.4'/%3E%3Cpath d='M7.5 19 L12 7 L16.5 19' fill='none' stroke='%23B8912E' stroke-width='0.3' opacity='0.35'/%3E%3Cpath d='M9.5 23.5 L12 31 L14.5 23.5Z' fill='%232C1810'/%3E%3Cline x1='12' y1='24' x2='12' y2='29' stroke='%23B8912E' stroke-width='0.3' opacity='0.6'/%3E%3C/svg%3E") 12 31, auto;
+}
+
+/* Hover cursor for interactive elements - golden glow quill */
+a, button, [role='button'], [onclick], input, textarea, select, [tabindex] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 24 32'%3E%3Cpath d='M12 0.5 C12 0.5 4.5 9 6.5 19 L9.5 23.5 L14.5 23.5 L17.5 19 C19.5 9 12 0.5 12 0.5Z' fill='%23E8C96A' fill-opacity='0.95' stroke='%23D4A843' stroke-width='0.5'/%3E%3Cpath d='M7.5 19 L12 7 L16.5 19' fill='none' stroke='%23D4A843' stroke-width='0.3' opacity='0.5'/%3E%3Cpath d='M9.5 23.5 L12 31 L14.5 23.5Z' fill='%232C1810'/%3E%3Cline x1='12' y1='24' x2='12' y2='29' stroke='%23D4A843' stroke-width='0.4' opacity='0.8'/%3E%3C/svg%3E") 12 31, pointer !important;
+}
+
+/* ============================================ */
+/*  NEWSPAPER STYLES                             */
+/* ============================================ */
+
+.newspaper-paper {
+  background-color: #EDE4D0;
+  background-image:
+    radial-gradient(ellipse at 15% 25%, rgba(139, 115, 85, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 75%, rgba(139, 115, 85, 0.1) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, rgba(160, 140, 100, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(120, 90, 50, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 20%, rgba(140, 110, 60, 0.07) 0%, transparent 35%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  box-shadow:
+    0 0 0 1px rgba(44, 24, 16, 0.15),
+    inset 0 0 60px rgba(44, 24, 16, 0.08),
+    0 25px 80px -15px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+/* Aged brown edges */
+.newspaper-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 30px rgba(44, 24, 16, 0.15),
+    inset 0 0 80px rgba(44, 24, 16, 0.05);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Newspaper column layout */
+.newspaper-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .newspaper-columns {
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 1.5rem 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .newspaper-columns {
+    gap: 1.75rem 2rem;
+  }
+}
+
+/* Newspaper column text alignment */
+.newspaper-column {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Drop cap first letter */
+.newspaper-column .first-letter\:text-4xl:first-letter,
+.newspaper-column p:first-child::first-letter {
+  font-family: var(--font-playfair), 'Georgia', serif;
+  font-size: 3.2em;
+  font-weight: 800;
+  color: #8B4513;
+  float: left;
+  line-height: 0.8;
+  margin-right: 0.08em;
+  margin-top: 0.05em;
+}
+
+/* Newspaper scrollbar (when modal overflows) */
+.newspaper-paper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.newspaper-paper::-webkit-scrollbar-track {
+  background: rgba(44, 24, 16, 0.05);
+}
+
+.newspaper-paper::-webkit-scrollbar-thumb {
+  background: rgba(139, 105, 20, 0.3);
+  border-radius: 3px;
+}
+
+.newspaper-paper::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 105, 20, 0.5);
+}
