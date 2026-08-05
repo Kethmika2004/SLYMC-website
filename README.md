@@ -3,7 +3,7 @@
 # 📜 SLYMC - Sri Lanka Youth Mathematics Challenge 📜
 ### *"Where Young Minds Meet the Beauty of Mathematics."*
 
-<img src="./public/images/hero-screenshot.png" alt="SLYMC Hero Banner" width="100%" />
+<img width="510" height="335" alt="pic1" src="https://github.com/user-attachments/assets/2d28f9ac-3e7a-444f-b3f9-36ee8f572e40" />
 
 <p align="center">
 
@@ -43,7 +43,7 @@
 
 # 🌟 About
 
-**SLYMC (Sri Lanka Youth Mathematics Challenge)** is a nationwide mathematics competition created to inspire analytical thinking, mathematical creativity, and problem-solving among students across Sri Lanka.
+**SLYMC (Sri Lanka Youth Mathematics Challenge)** is a nationwide mathematics competition created to inspire analytical thinking, mathematical creativity, and problem solving among students across Sri Lanka.
 
 Rather than presenting mathematics as merely formulas, SLYMC celebrates it as an art, a language, and a journey through centuries of discovery.
 
@@ -55,10 +55,9 @@ This repository contains the complete official website built using **Next.js 15*
 
 ## 🏛 Hero Section
 
-> Replace this image with your actual homepage screenshot.
-
 <p align="center">
-<img src="./public/images/hero-screenshot.png" width="95%">
+<img width="1712" height="952" alt="SLYMC_UI" src="https://github.com/user-attachments/assets/b4faa311-94a8-4c92-8551-7987647fb4c1" />
+
 </p>
 
 ---
