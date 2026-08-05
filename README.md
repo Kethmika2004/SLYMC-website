@@ -1,82 +1,349 @@
-# SLYMC — Sri Lanka Youth Mathematics Challenge
+<div align="center">
 
-Official website for SLYMC, organized by the Mathematics Society, University of Moratuwa.
-Theme: **Ink & Parchment** — deep maroon, aged gold, and parchment textures with cinematic,
-scroll-triggered Framer Motion animation throughout (floating equations, animated geometric
-backgrounds, a newspaper-style "What is SLYMC" popup, an animated timeline, and more).
+# 📜 SLYMC - Sri Lanka Youth Mathematics Challenge 📜
+### *"Where Young Minds Meet the Beauty of Mathematics."*
 
-## Stack
+<img src="./public/images/hero-screenshot.png" alt="SLYMC Hero Banner" width="100%" />
 
-- Next.js 15 (App Router) + React 19 + TypeScript
-- Tailwind CSS v4
-- Framer Motion (all animation)
-- lucide-react (icons)
-- No database, no auth, no backend — this is a static content site
+<p align="center">
 
-## Run locally
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38BDF8?style=for-the-badge&logo=tailwindcss)
+![Framer Motion](https://img.shields.io/badge/Framer%20Motion-Animations-ff69b4?style=for-the-badge)
+![License](https://img.shields.io/badge/Open%20Source-❤️-red?style=for-the-badge)
+
+</p>
+
+### 🌐 Official Website of **SLYMC**
+### Organized by **Mathematics Society, University of Moratuwa**
+
+### 🎨 Theme
+> **Ink & Parchment**
+>
+> Ancient mathematical manuscripts meet modern web experiences.
+
+---
+
+### ✨ Live Experience
+
+🖋️ Cinematic Hero  
+📜 Animated Parchment Sections  
+📰 Newspaper-style Story Popup  
+📐 Floating Mathematical Equations  
+🧭 Animated Competition Timeline  
+✨ Scroll-triggered Motion Everywhere
+
+---
+
+</div>
+
+---
+
+# 🌟 About
+
+**SLYMC (Sri Lanka Youth Mathematics Challenge)** is a nationwide mathematics competition created to inspire analytical thinking, mathematical creativity, and problem-solving among students across Sri Lanka.
+
+Rather than presenting mathematics as merely formulas, SLYMC celebrates it as an art, a language, and a journey through centuries of discovery.
+
+This repository contains the complete official website built using **Next.js 15**, featuring an immersive cinematic design inspired by old mathematical manuscripts.
+
+---
+
+# 🎥 Preview
+
+## 🏛 Hero Section
+
+> Replace this image with your actual homepage screenshot.
+
+<p align="center">
+<img src="./public/images/hero-screenshot.png" width="95%">
+</p>
+
+---
+
+# ✨ Features
+
+## 🎨 Design
+
+- 🖋 Ink & Parchment aesthetic
+- 📜 Aged paper textures
+- 🟤 Deep Maroon & Antique Gold color palette
+- 🕯 Vintage newspaper inspired layouts
+- ✨ Cinematic lighting
+- 🌌 Floating mathematical background
+- 📐 Geometric animations
+- 📖 Elegant typography
+
+---
+
+## 🎬 Animations
+
+Powered entirely by **Framer Motion**
+
+- ✨ Smooth scroll reveals
+- 📜 Parchment unfolding animation
+- 📰 Newspaper popup animation
+- 📈 Timeline animation
+- 💫 Floating equations
+- 🧭 Section transitions
+- 🎯 Motion-based interactions
+
+---
+
+## 📚 Website Sections
+
+- 🏠 Hero
+- 📜 What is SLYMC
+- 👨‍🎓 Who Can Participate
+- 🏆 Why Participate
+- 🗓 Timeline
+- 📖 Exam Scope
+- 📚 Study Materials
+- 📞 Contact
+- 🔗 Footer
+
+---
+
+# 🛠 Tech Stack
+
+| Technology | Purpose |
+|------------|----------|
+| ⚡ Next.js 15 | App Framework |
+| ⚛ React 19 | UI |
+| 🔷 TypeScript | Type Safety |
+| 🎨 Tailwind CSS v4 | Styling |
+| 🎬 Framer Motion | Animations |
+| 🎯 Lucide React | Icons |
+
+---
+
+# 📂 Folder Structure
+
+```text
+src/
+│
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+│
+├── components/
+│   └── slymc/
+│       ├── HeroSection.tsx
+│       ├── WhatIsSLYMC.tsx
+│       ├── AnimatedParchment.tsx
+│       ├── NewspaperModal.tsx
+│       ├── Timeline.tsx
+│       ├── ExamScope.tsx
+│       ├── Sources.tsx
+│       ├── Contact.tsx
+│       ├── Footer.tsx
+│       ├── FloatingEquations.tsx
+│       ├── AnimatedBackground.tsx
+│       └── ...
+│
+├── hooks/
+│   └── useScrollReveal.ts
+│
+└── public/
+    └── images/
+```
+
+---
+
+# 🚀 Quick Start
+
+## Clone
+
+```bash
+git clone https://github.com/YOUR_USERNAME/SLYMC_Official_Site.git
+```
+
+---
+
+## Install
 
 ```bash
 npm install
+```
+
+---
+
+## Development
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000. The first `npm run build`/`npm run dev` needs an internet
-connection once so Next.js can fetch the Google Fonts (Playfair Display, Crimson Text,
-Geist Mono) used in `src/app/layout.tsx`.
+Open
 
-## Build for production
+```
+http://localhost:3000
+```
+
+---
+
+## Production
 
 ```bash
 npm run build
+
 npm start
 ```
 
-## Deploy
+---
 
-This is a normal Next.js app, so it deploys as-is to:
-- **Vercel** (recommended, zero config — just import the repo)
-- Any Node host that can run `npm run build && npm start`
+# 📖 Official Resources
 
-## Project structure
+### 📝 Registration
+
+https://forms.gle/SKYSe2fdbNQn7Diq9
+
+---
+
+### 📚 Student Handbook
+
+https://drive.google.com/file/d/1MmvcfRK5fJ_0_AsDSu--7K-Zs7GJQgDq/view
+
+---
+
+# 🎯 Competition Includes
+
+✅ Nationwide Mathematics Challenge
+
+🏅 Gold, Silver & Bronze Awards
+
+🎖 Honour Certificates
+
+📜 Digital Certificates
+
+🎓 University-Level Questions
+
+🧠 Challenging Problem Solving
+
+---
+
+# 💻 Performance
+
+- ⚡ Lightning Fast
+- 📱 Fully Responsive
+- ♿ Accessible
+- 🎬 Smooth Animations
+- 🌐 SEO Friendly
+- 🧩 Component Based
+- 📦 Static Deployment Ready
+
+---
+
+# 🌍 Deployment
+
+Deploy effortlessly on
+
+- ▲ Vercel
+- Railway
+- Render
+- Netlify
+- Any Node.js Hosting
+
+---
+
+# 📸 Screenshots
+
+## 🏛 Hero
 
 ```
-src/
-  app/
-    layout.tsx        # fonts, metadata
-    page.tsx           # assembles all sections
-    globals.css        # Ink & Parchment design tokens + all custom animation keyframes
-  components/slymc/
-    HeroSection.tsx     # vignette hero, logos, quote, Register/Handbook CTAs
-    WhatIsSLYMC.tsx      # animated parchment image -> newspaper-style popup
-    AnimatedParchment.tsx
-    NewspaperModal.tsx
-    WhoCanParticipate.tsx
-    WhyParticipate.tsx   # prize pool, medals, certificates
-    Timeline.tsx         # training / exam / prize giving
-    ExamScope.tsx        # syllabus topic cards
-    Sources.tsx          # 6 study-material Drive folders + 7 external tools
-    Contact.tsx          # co-chairs, official email, socials
-    Footer.tsx
-    AnimatedBackground.tsx / GeometricBackground.tsx / FloatingEquations.tsx
-    SectionTitle.tsx
-  hooks/
-    useScrollReveal.ts  # IntersectionObserver-based scroll reveal
-public/images/           # logos + generated scene art used across the site
+public/images/hero-screenshot.png
 ```
 
-## Content sources
+---
 
-All copy, dates, prize/certificate structure, eligibility rules, syllabus, contact details,
-and every study-material/tool link were extracted directly from the official
-**SLYMC Student Handbook** PDF. Registration form and handbook links:
+## 📜 Animated Parchment
 
-- Register: https://forms.gle/SKYSe2fdbNQn7Diq9
-- Handbook: https://drive.google.com/file/d/1MmvcfRK5fJ_0_AsDSu--7K-Zs7GJQgDq/view
+```
+public/images/parchment-preview.png
+```
 
-## Notes
+---
 
-- `next.config.ts` sets `typescript.ignoreBuildErrors: true` because a few Framer Motion
-  `Variants` objects use string/array easing values that TS's strict `Variants` type
-  doesn't accept without `as const` — purely a type-annotation nit, not a runtime issue.
-- Only the dependencies actually imported by the site are listed in `package.json`
-  (no Prisma/next-auth/dnd-kit/shadcn — those were unused scaffolding in the original repo).
+## 📰 Newspaper Modal
+
+```
+public/images/newspaper-preview.png
+```
+
+---
+
+## 🏆 Timeline
+
+```
+public/images/timeline-preview.png
+```
+
+---
+
+# 🎨 Design Inspiration
+
+Inspired by
+
+- 📜 Ancient mathematical manuscripts
+- 📚 Newton's notebooks
+- 🧮 Euler's papers
+- 📖 Euclid's Elements
+- 🕯 Vintage newspapers
+- 🏛 Classical libraries
+- ✒ Fountain pen sketches
+
+---
+
+# ❤️ Built With
+
+- ☕ Countless cups of coffee
+- 🧠 Love for Mathematics
+- 🎬 Passion for UI/UX
+- 🚀 Modern Web Technologies
+
+---
+
+# 👨‍💻 Developed By
+
+## Yasandu Kethmika
+
+Computer Science & Engineering Undergraduate
+
+University of Moratuwa
+
+---
+
+# 🤝 Organized By
+
+<div align="center">
+
+## Mathematics Society
+
+### University of Moratuwa
+
+*"Empowering the next generation of mathematical thinkers."*
+
+</div>
+
+---
+
+<div align="center">
+
+# ⭐ If you enjoyed this project...
+
+### Give this repository a ⭐ on GitHub!
+
+It motivates future open-source work ❤️
+
+---
+
+### 🧮 "Mathematics is not about numbers, equations, computations, or algorithms...
+
+## It is about understanding."
+
+— William Paul Thurston
+
+</div>
