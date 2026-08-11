@@ -40,14 +40,17 @@ export function AnimatedBackground({ className = '' }: { className?: string }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
     const resize = () => {
       const rect = canvas.parentElement?.getBoundingClientRect();
       if (rect) {
-        canvas.width = rect.width * window.devicePixelRatio;
-        canvas.height = rect.height * window.devicePixelRatio;
+        const dpr = isMobile ? Math.min(window.devicePixelRatio, 1.25) : Math.min(window.devicePixelRatio, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
         canvas.style.width = `${rect.width}px`;
         canvas.style.height = `${rect.height}px`;
-        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        ctx.scale(dpr, dpr);
       }
     };
 
@@ -61,9 +64,10 @@ export function AnimatedBackground({ className = '' }: { className?: string }) {
       'rgba(139,115,85,',
     ];
 
-    // Initialize moving lines
+    // Initialize moving lines (fewer on mobile)
     const initLines = () => {
-      linesRef.current = Array.from({ length: 22 }, () => {
+      const count = isMobile ? 8 : 22;
+      linesRef.current = Array.from({ length: count }, () => {
         const color = goldColors[Math.floor(Math.random() * goldColors.length)];
         const angle = Math.random() * Math.PI;
         const length = 80 + Math.random() * 300;
@@ -83,9 +87,10 @@ export function AnimatedBackground({ className = '' }: { className?: string }) {
       });
     };
 
-    // Initialize floating particles
+    // Initialize floating particles (fewer on mobile)
     const initParticles = () => {
-      particlesRef.current = Array.from({ length: 35 }, () => {
+      const count = isMobile ? 10 : 35;
+      particlesRef.current = Array.from({ length: count }, () => {
         const color = goldColors[Math.floor(Math.random() * goldColors.length)];
         return {
           x: Math.random() * w(),
@@ -115,7 +120,7 @@ export function AnimatedBackground({ className = '' }: { className?: string }) {
           animFrameRef.current = requestAnimationFrame(animate);
         }
       },
-      { rootMargin: '200px 0px' }
+      { rootMargin: '100px 0px' }
     );
     observer.observe(canvas);
 
@@ -130,10 +135,10 @@ export function AnimatedBackground({ className = '' }: { className?: string }) {
 
       time += 0.016;
 
-      // Draw subtle static grid
+      // Draw subtle static grid (larger spacing on mobile)
       ctx.strokeStyle = 'rgba(212,168,67,0.04)';
       ctx.lineWidth = 0.5;
-      const gridSize = 80;
+      const gridSize = isMobile ? 120 : 80;
       for (let x = 0; x < cw; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -211,36 +216,40 @@ export function AnimatedBackground({ className = '' }: { className?: string }) {
         ctx.fillStyle = `${p.color}${pulseAlpha})`;
         ctx.fill();
 
-        // Subtle glow
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 4, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${pulseAlpha * 0.2})`;
-        ctx.fill();
+        // Extra glow pass only on desktop
+        if (!isMobile) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 4, 0, Math.PI * 2);
+          ctx.fillStyle = `${p.color}${pulseAlpha * 0.2})`;
+          ctx.fill();
+        }
       }
 
-      // Draw rotating golden spiral circles
-      const spiralCx = cw * 0.618;
-      const spiralCy = ch * 0.5;
-      const spiralR = Math.min(cw, ch) * 0.35;
-      const rot = time * 0.05;
+      // Draw rotating golden spiral circles (desktop only or simplified)
+      if (!isMobile) {
+        const spiralCx = cw * 0.618;
+        const spiralCy = ch * 0.5;
+        const spiralR = Math.min(cw, ch) * 0.35;
+        const rot = time * 0.05;
 
-      ctx.save();
-      ctx.translate(spiralCx, spiralCy);
-      ctx.rotate(rot);
-      ctx.strokeStyle = 'rgba(212,168,67,0.06)';
-      ctx.lineWidth = 0.8;
-      ctx.setLineDash([6, 12]);
-      ctx.beginPath();
-      ctx.arc(0, 0, spiralR, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, spiralR * 0.618, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, spiralR * 0.382, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
+        ctx.save();
+        ctx.translate(spiralCx, spiralCy);
+        ctx.rotate(rot);
+        ctx.strokeStyle = 'rgba(212,168,67,0.06)';
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([6, 12]);
+        ctx.beginPath();
+        ctx.arc(0, 0, spiralR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, spiralR * 0.618, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, spiralR * 0.382, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
 
       animFrameRef.current = requestAnimationFrame(animate);
     };

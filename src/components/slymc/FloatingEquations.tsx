@@ -24,7 +24,9 @@ export function FloatingEquations({ dense = false }: { dense?: boolean }) {
 
   if (!mounted) return null;
 
-  const items = dense ? equations : equations.slice(0, 8);
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const count = isMobile ? 4 : dense ? 12 : 8;
+  const items = equations.slice(0, count);
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -37,6 +39,7 @@ export function FloatingEquations({ dense = false }: { dense?: boolean }) {
             top: eq.y,
             fontSize: dense ? "0.7rem" : "0.85rem",
             animation: `float-equation ${eq.duration}s ease-in-out ${eq.delay}s infinite`,
+            willChange: "transform, opacity",
           }}
         >
           {eq.text}

@@ -26,7 +26,7 @@ const timelineData: TimelineItem[] = [
     date: "August 2026",
     title: "Registration Opens",
     description:
-      "Registration portal opens for all undergraduate participants and math enthusiasts across Sri Lanka. Teams and individuals welcome.",
+      "Registration portal opens for all undergraduate participants and math enthusiasts across Sri Lanka. Individuals welcome.",
     icon: ClipboardCheck,
     status: "OPEN",
   },
@@ -39,10 +39,10 @@ const timelineData: TimelineItem[] = [
     status: "UPCOMING",
   },
   {
-    date: "Friday, 28 August 2026",
+    date: "Saturday, 29 August 2026",
     title: "Written Examination",
     description:
-      "A 2 hour physical written examination at the University of Moratuwa. Testing raw problem solving ability, logical deduction, and creative mathematical reasoning.",
+      "A 2 hour physical written examination at the University of Moratuwa starting at 1.15 p.m. Testing raw problem solving ability, logical deduction, and creative mathematical reasoning.",
     icon: FileText,
     status: "UPCOMING",
   },

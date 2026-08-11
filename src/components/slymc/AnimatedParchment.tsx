@@ -30,7 +30,7 @@ export default function AnimatedParchment({ onClick }: AnimatedParchmentProps) {
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
-      if (!containerRef.current) return;
+      if (!containerRef.current || (typeof window !== 'undefined' && window.innerWidth < 768)) return;
       const rect = containerRef.current.getBoundingClientRect();
       const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
       const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
@@ -64,20 +64,20 @@ export default function AnimatedParchment({ onClick }: AnimatedParchmentProps) {
     >
       {/* Multi-layered golden glow behind image */}
       <motion.div
-        className="absolute rounded-2xl blur-xl pointer-events-none"
+        className="absolute rounded-2xl blur-md md:blur-xl pointer-events-none"
         style={{
-          top: '-20px',
-          left: '-20px',
-          right: '-20px',
-          bottom: '-20px',
+          top: '-15px',
+          left: '-15px',
+          right: '-15px',
+          bottom: '-15px',
           background:
             'linear-gradient(135deg, rgba(212,168,67,0.25), rgba(107,29,42,0.15), rgba(212,168,67,0.25))',
         }}
-        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
+        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.03, 1] }}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
-        className="absolute rounded-xl blur-md pointer-events-none"
+        className="hidden md:block absolute rounded-xl blur-md pointer-events-none"
         style={{
           top: '-8px',
           left: '-8px',

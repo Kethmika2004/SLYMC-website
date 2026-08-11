@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, ExternalLink, BookOpen } from 'lucide-react';
 import { FloatingEquations } from '@/components/slymc/FloatingEquations';
+import { CountdownTimer } from '@/components/slymc/CountdownTimer';
 
 const navLinks = [
   { label: 'What is SLYMC', href: '#what' },
@@ -202,24 +203,8 @@ export default function HeroSection() {
           Sri Lanka Youth Mathematics Challenge
         </motion.p>
 
-        {/* Math Quote: Made more visible */}
-        <motion.blockquote
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: 0.9,
-            delay: 1.6,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mb-10 sm:mb-14 max-w-xl"
-        >
-          <p className="font-body italic text-base sm:text-lg md:text-xl text-parchment/80 leading-relaxed gold-glow">
-            &ldquo;Mathematics is the queen of the sciences.&rdquo;
-          </p>
-          <cite className="mt-2 block text-sm sm:text-base text-gold/80 not-italic tracking-wide font-display">
-            Carl Friedrich Gauss
-          </cite>
-        </motion.blockquote>
+        {/* Live Countdown Timer */}
+        <CountdownTimer />
 
         {/* CTA Buttons */}
         <motion.div
